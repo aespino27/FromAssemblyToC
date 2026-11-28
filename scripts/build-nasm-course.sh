@@ -16,7 +16,9 @@ command -v ld >/dev/null 2>&1 || {
 
 mkdir -p "$BUILD_DIR"
 
-nasm -f elf64 -Wall -Werror \
+# Keep warnings visible, but do not promote expected ELF relocations to errors.
+# The linker resolves the RIP-relative .text -> .data reference at link time.
+nasm -f elf64 -Wall \
     "$SOURCE_DIR/01_source_anatomy.asm" \
     -o "$BUILD_DIR/01_source_anatomy.o"
 
