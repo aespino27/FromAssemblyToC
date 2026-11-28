@@ -1,0 +1,12 @@
+# Generated build artifacts
+**/build/
+*.o
+*.a
+*.so
+*.out
+core
+core.*
+
+# Editor and operating-system noise
+.DS_Store
+Thumbs.db
