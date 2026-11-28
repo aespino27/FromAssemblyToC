@@ -12,9 +12,9 @@ committed. GitHub Actions run #44850709283 passed on Ubuntu 24.04 with
 NASM 2.16.01 and GNU ld 2.42. The run assembled and linked the interpreter
 and ended with **All G1 checks passed.**
 
-The learner's primary environment is Ubuntu 26.04.1 / NASM 3.01. The learner
-should now run the supplied build and regression suite on that VM as the
-environment-specific validation.
+The learner also ran the supplied build and regression suite on the primary
+Ubuntu 26.04.1 / NASM 3.01 VM and reported **All G1 checks passed.** G1 is
+validated on both the CI and learner environments.
 
 ## Build and test
 
