@@ -20,11 +20,13 @@ program. The course will continue through registers, memory addressing,
 flags and branches, stack/procedures, Linux syscalls, the System V AMD64 ABI,
 and guided reading of the G1 interpreter.
 
-**Status:** files committed; CI result pending. The local execution environment
-used by the maintainer in this session does not have NASM installed, so the
-new example has not been locally assembled here. GitHub Actions is the first
-assembler/runtime validation. The learner's NASM 3.01 VM validation remains
-pending as well.
+**Status:** GitHub Actions run #4 passed on Ubuntu 24.04 with NASM 2.16.x.
+The example assembled, linked, ran, produced the expected output, and exited
+successfully. An earlier run exposed a script invocation issue; the test
+harness was corrected to invoke the build script through Bash, and the
+subsequent run passed. The local execution environment used by the maintainer
+in this session does not have NASM installed, so there was no separate local
+assembly run. The learner's NASM 3.01 VM validation remains pending.
 
 **G2 is paused.** G1 remains complete, frozen, and independently testable.
 Resume G2 only after the NASM course has covered the mechanisms needed to
