@@ -1,3 +1,18 @@
+## 2026-11-28 — G1 learner validation passed
+
+The learner ran the complete G1 build and regression suite on the primary
+Ubuntu 26.04.1 LTS / x86-64 VM with NASM 3.01 and reported:
+**All G1 checks passed.**
+
+G1 W1 v0.1 is now validated in both environments:
+- GitHub Actions: Ubuntu 24.04, NASM 2.16.01, GNU ld 2.42.
+- Learner VM: Ubuntu 26.04.1, NASM 3.01, GNU ld 2.46.
+
+G0 and G1 are complete. No further learner action is required before G2
+is ready. The next maintainer task is to define G2's language delta and
+implementation plan, preserving G1 as a frozen, independently runnable
+baseline.
+
 ## 2026-11-20 — G1 W1 v0.1 passed CI
 
 GitHub Actions run #44850709283 passed on Ubuntu 24.04 with NASM 2.16.01
