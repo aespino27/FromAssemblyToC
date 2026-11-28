@@ -1,0 +1,30 @@
+name: NASM and x86-64 Course
+
+on:
+  push:
+    paths:
+      - "courses/nasm-x86-64/**"
+      - "scripts/build-nasm-course.sh"
+      - "scripts/test-nasm-course.sh"
+      - ".github/workflows/nasm-course.yml"
+  pull_request:
+    paths:
+      - "courses/nasm-x86-64/**"
+      - "scripts/build-nasm-course.sh"
+      - "scripts/test-nasm-course.sh"
+      - ".github/workflows/nasm-course.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install NASM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nasm
+      - name: Build and test course examples
+        run: |
+          chmod +x scripts/build-nasm-course.sh scripts/test-nasm-course.sh
+          ./scripts/test-nasm-course.sh
