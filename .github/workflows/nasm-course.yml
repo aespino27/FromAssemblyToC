@@ -25,6 +25,4 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y nasm
       - name: Build and test course examples
-        run: |
-          chmod +x scripts/build-nasm-course.sh scripts/test-nasm-course.sh
-          ./scripts/test-nasm-course.sh
+        run: bash scripts/test-nasm-course.sh
