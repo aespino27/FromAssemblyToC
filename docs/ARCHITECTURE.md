@@ -60,9 +60,13 @@ are intentionally deferred to later milestones.
 
 ### G2 — A more usable B-like language
 
-Improve notation and composition: structured statements, expressions,
-conditionals, loops, and function-like units. The exact feature set will be
-kept small enough to explain completely.
+Extend W1 without changing its word-oriented 64-bit value model. The planned
+sequence is (1) comparisons and Boolean conditions, conditional branches,
+`if`/`else`, and `while`; then (2) user-defined functions, parameters, return
+values, and a call stack. These are planning boundaries, not yet a frozen
+language specification. G2 will receive its own versioned specification,
+compatibility tests against G1 behavior, and separate executable before its
+first learner lab is published.
 
 ### G3 — Types and byte-addressed data
 
