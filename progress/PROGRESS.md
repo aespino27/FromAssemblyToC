@@ -1,3 +1,35 @@
+## 2026-11-28 — NASM foundation course opened
+
+The learner identified a gap between successfully running the G0/G1 programs
+and being comfortable reading the NASM implementation. In response, a
+separate supporting course was created under courses/nasm-x86-64/ rather than
+mixing assembly instruction with the language generations.
+
+Added:
+- courses/nasm-x86-64/README.md — course scope, eight-module syllabus,
+  environment, and status.
+- courses/nasm-x86-64/01-nasm-foundations.md — first guided module.
+- courses/nasm-x86-64/examples/01_source_anatomy.asm — complete runnable
+  NASM example.
+- scripts/build-nasm-course.sh and scripts/test-nasm-course.sh.
+- .github/workflows/nasm-course.yml — independent CI workflow.
+
+Module 01 introduces NASM source structure, directives, labels, sections,
+data declarations, the NASM/ld/Linux roles, and a minimal Linux x86-64
+program. The course will continue through registers, memory addressing,
+flags and branches, stack/procedures, Linux syscalls, the System V AMD64 ABI,
+and guided reading of the G1 interpreter.
+
+**Status:** files committed; CI result pending. The local execution environment
+used by the maintainer in this session does not have NASM installed, so the
+new example has not been locally assembled here. GitHub Actions is the first
+assembler/runtime validation. The learner's NASM 3.01 VM validation remains
+pending as well.
+
+**G2 is paused.** G1 remains complete, frozen, and independently testable.
+Resume G2 only after the NASM course has covered the mechanisms needed to
+follow the G1 implementation.
+
 ## 2026-11-28 — G1 learner validation passed
 
 The learner ran the complete G1 build and regression suite on the primary
