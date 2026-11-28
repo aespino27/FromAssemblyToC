@@ -1,3 +1,12 @@
+## 2026-11-28 — NASM course script permissions corrected
+
+The two NASM course shell scripts were initially committed without Git's
+executable file mode. Updated the repository tree so
+`scripts/build-nasm-course.sh` and `scripts/test-nasm-course.sh` are stored
+as mode 100755, matching the existing G0/G1 scripts. A fresh Git checkout or
+pull on a normal Linux filesystem should now preserve their executable bit;
+learners can invoke them directly with `./scripts/...`.
+
 ## 2026-11-28 — NASM 3.x relocation warning corrected
 
 The learner reported that Module 01 failed with "32-bit relative
