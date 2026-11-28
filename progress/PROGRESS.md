@@ -1,3 +1,20 @@
+## 2026-11-28 — NASM 3.x relocation warning corrected
+
+The learner reported that Module 01 failed with "32-bit relative
+section-crossing relocation". Root cause: the course build script used
+NASM's -Werror while the example intentionally references a .data symbol
+from .text using RIP-relative addressing. NASM emits an ELF relocation for
+the linker to resolve; with all warnings enabled, NASM 3.x reports this
+condition, and -Werror incorrectly made it fatal.
+
+Corrected scripts/build-nasm-course.sh to keep -Wall diagnostics visible
+without globally promoting warnings to errors. Updated Module 01 to explain
+why the linker resolves this relocation. The example's addressing and memory
+layout remain unchanged.
+
+Validation on the learner's NASM 3.01 VM is pending after this correction;
+the course CI should be rerun against NASM 2.16.x.
+
 ## 2026-11-28 — NASM foundation course opened
 
 The learner identified a gap between successfully running the G0/G1 programs
