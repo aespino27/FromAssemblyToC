@@ -62,9 +62,18 @@ the subject.
 - mov eax, 1 places Linux x86-64 syscall number 1 (write) in RAX.
   Writing EAX also clears the upper 32 bits of RAX in 64-bit mode.
 - mov edi, 1 selects file descriptor 1 (standard output).
-- lea rsi, [rel message] calculates the address of the message using
+- lea rsi, [rel message] requests the address of the message using
   RIP-relative addressing and puts it in RSI.
 - mov edx, message_len supplies the byte count.
+
+Because the instruction is in .text and message is in .data, NASM cannot
+resolve the final relative displacement while assembling the object file.
+It records an ELF relocation for the linker. GNU ld resolves that relocation
+when it lays out the executable. NASM 3.x may report this as a
+"32-bit relative section-crossing relocation" warning. This is expected for
+this separate-section reference; it is not a broken address or an instruction
+error. The build script leaves warnings visible but does not promote this
+specific normal link-time situation into a fatal build failure.
 - syscall enters the kernel to perform the requested operation.
 - The second syscall uses number 60 (exit) and status 0.
 
