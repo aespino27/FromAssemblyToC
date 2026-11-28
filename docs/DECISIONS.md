@@ -61,3 +61,25 @@ original source, syntax, or exact threaded-code representation.
 **Consequences:** Character data, pointers, arrays, control flow, and
 user-defined functions are deferred. The W1 specification is normative for
 the first interpreter implementation; any changes must be recorded.
+
+
+## D-006 — Preserve G1; evolve control flow and functions in G2
+
+**Date:** 2026-11-28
+
+**Decision:** G1 W1 v0.1 is a completed, validated baseline and will remain
+independently buildable and testable. G2 will extend the word-oriented model
+rather than retroactively changing G1. The planned G2 sequence begins with
+comparisons, conditional branches, `if`/`else`, and `while`, followed by
+user-defined functions, parameters, return values, and a call stack. Exact
+syntax and semantics remain subject to a dedicated G2 specification before
+implementation.
+
+**Reason:** Control flow introduces the need for branch instructions and
+conditions; functions add a separate call/return discipline and activation
+state. Separating these steps keeps each new mechanism observable and testable.
+
+**Consequences:** G1 source, interpreter, tests, and lesson remain stable.
+G2 will have its own implementation, build/test scripts, CI coverage, and
+learner lessons. No G2 learner action is required until that vertical slice
+is complete and validated.
