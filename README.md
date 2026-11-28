@@ -66,32 +66,46 @@ Each stage should include, as applicable:
 The learner should be able to follow the lab without having to fill in missing
 implementation work.
 
-## Planned repository layout
+## Repository layout
 
+    courses/              Supporting technical courses (separate from generations)
+      nasm-x86-64/         NASM and x86-64 foundation course
     docs/                 Project design, decisions, historical notes
     environment/          Ubuntu setup and verification
     generations/          Language generations and their implementations
-    lessons/              Learner-facing guided lessons
+    lessons/              Generation-specific learner lessons
     progress/             Checkpoints, status, and next steps
     references/           Bibliography and source notes
     scripts/              Setup, build, run, and test orchestration
 
-The structure may evolve as the actual artifacts take shape.
-
 ## Current status
 
-**G0 machine-level foundation complete.** The learner validated the original G0.01 batch on the Ubuntu VM. GitHub Actions run #22 passed the complete expanded suite on Ubuntu 24.04 with NASM 2.16.01, including all ten programs and regression cases through decimal parsing, overflow detection, overlong input, and empty EOF.
+**G0 and G1 are complete and validated.** The learner validated G0 on the
+Ubuntu VM; GitHub Actions run #22 passed the expanded G0 suite on Ubuntu 24.04
+with NASM 2.16.01. G1 W1 v0.1 passed its complete positive/negative regression
+suite in CI and on the learner's Ubuntu 26.04.1 / NASM 3.01 VM.
 
-G1 W1 v0.1 is implemented and CI-validated. Its NASM lexer, parser, direct-threaded code generator, and VM passed the full positive/negative regression suite on Ubuntu 24.04 with NASM 2.16.01. G1.01 has now also passed on the learner's primary Ubuntu 26.04.1 / NASM 3.01 VM. Both G0 and G1 are complete; G2 design and implementation are next.
+**The next learning track is the separate NASM and x86-64 course.** Module 01
+is available under courses/nasm-x86-64/. It establishes NASM source structure,
+directives, labels, sections, the assemble/link/load stages, and a minimal
+Linux x86-64 executable. The remaining modules will build toward reading the
+G1 interpreter. G2 implementation is deliberately paused until this course
+has established the required assembly foundation.
 
-Follow [Lesson G0.01](lessons/G0/01-program-lifecycle.md),
+Start with [the NASM course](courses/nasm-x86-64/README.md), then continue
+with [Module 01](courses/nasm-x86-64/01-nasm-foundations.md).
+
+The completed generation lessons remain available:
+[Lesson G0.01](lessons/G0/01-program-lifecycle.md),
 [Lesson G0.02](lessons/G0/02-memory-and-data-representation.md),
 [Lesson G0.03](lessons/G0/03-reliable-linux-io.md),
-[Lesson G0.04](lessons/G0/04-integer-to-decimal.md), and
-[Lesson G0.05](lessons/G0/05-decimal-input-parsing.md) in order, then [Lesson G1.01](lessons/G1/01-first-word-language.md). G0 and G1 are complete.
+[Lesson G0.04](lessons/G0/04-integer-to-decimal.md),
+[Lesson G0.05](lessons/G0/05-decimal-input-parsing.md), and
+[Lesson G1.01](lessons/G1/01-first-word-language.md).
 
 See [the project charter](docs/PROJECT_CHARTER.md),
 [architecture and stage plan](docs/ARCHITECTURE.md),
+[technical decisions](docs/DECISIONS.md),
 [environment baseline](environment/README.md),
 [historical notes](references/HISTORICAL_NOTES.md), and
 [progress log](progress/PROGRESS.md).
