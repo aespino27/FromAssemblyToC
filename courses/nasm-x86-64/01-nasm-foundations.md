@@ -14,13 +14,11 @@ their meaning explicit.
 
 ## Learning objectives
 
-By the end, you should be able to:
-
-- distinguish NASM directives from CPU instructions;
-- recognize labels, sections, constants, and data declarations;
-- explain the roles of NASM, GNU ld, and the Linux process loader;
-- follow a small program from source to object file to executable;
-- identify the entry point and the basic Linux write and exit syscalls.
+By the end, you should be able to distinguish NASM directives from CPU
+instructions; recognize labels, sections, constants, and data declarations;
+explain the roles of NASM, GNU ld, and the Linux process loader; follow a
+small program from source to object file to executable; and identify the
+entry point and the basic Linux write and exit syscalls.
 
 You are not expected to memorize every directive or instruction.
 
@@ -43,8 +41,8 @@ A NASM source file contains several kinds of statements:
   bytes into the output section.
 - **Comments** begin with a semicolon and are ignored by NASM.
 
-These categories are easy to blur when first reading assembly. Keep asking:
-"is this something NASM processes, or something the CPU executes later?"
+Keep asking: "is this something NASM processes, or something the CPU executes
+later?"
 
 ## 2. Read the supplied program
 
@@ -77,7 +75,7 @@ understandable. Module 06 will cover it systematically.
 
 From the repository root:
 
-    ./scripts/build-nasm-course.sh
+    bash scripts/build-nasm-course.sh
     ./build/nasm-course/01_source_anatomy
 
 Expected output:
@@ -88,7 +86,7 @@ The program should return exit status 0.
 
 Run its regression test:
 
-    ./scripts/test-nasm-course.sh
+    bash scripts/test-nasm-course.sh
 
 Expected final line:
 
@@ -126,7 +124,7 @@ not need to understand every field or disassembly line yet.
 
 ## Checkpoint
 
-At this point, the important distinction is:
+The important distinction is:
 
 - NASM directives organize the source and guide assembly.
 - Labels name locations.
