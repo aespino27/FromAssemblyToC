@@ -40,7 +40,7 @@ generation is implemented and tested.
 
 ### G0 — Machine-level foundation
 
-NASM programs establish the execution model in a deliberate order: process entry and exit; integer operations, branches, and calls; memory sections, addresses, byte order, and arrays; reliable Linux input/output; and conversion between binary integers and decimal text. The learner runs and inspects supplied programs. G0 is not complete until these foundations and their regression checks have been exercised.
+NASM programs establish the execution model in a deliberate order: process entry and exit; integer operations, branches, and calls; memory sections, addresses, byte order, and arrays; reliable Linux input/output; and conversion between binary integers and decimal text. The learner runs and inspects supplied programs. G0 is complete and validated.
 
 ### G1 — W1, a word-oriented symbolic language
 
@@ -56,17 +56,34 @@ instruction record contains a NASM handler address and one operand. A NASM
 virtual machine dispatches through those handler addresses. This is a modern
 teaching analogue to early B threaded execution, not a reproduction of the
 historical implementation. Control flow, functions, arrays, and typed data
-are intentionally deferred to later milestones.
+are intentionally deferred. G1 is complete, frozen, and independently tested.
+
+### Supporting course — NASM and x86-64 for Systems Programming
+
+The separate course under [courses/nasm-x86-64/](../courses/nasm-x86-64/README.md)
+fills the gap between having run G0/G1 and being able to read their assembly
+implementations with confidence. It covers NASM source structure, registers,
+integer data, addressing, memory, flags, branches, stack/procedures, Linux
+system calls, the System V AMD64 ABI, and finally a guided reading of G1.
+
+This is a supporting learning track, not another language generation. It has
+its own examples, build/test scripts, and CI workflow. It intentionally avoids
+unrelated architecture topics such as BIOS boot, 16-bit real mode, kernel
+development, SIMD, floating point, and microarchitecture.
 
 ### G2 — A more usable B-like language
 
-Extend W1 without changing its word-oriented 64-bit value model. The planned
-sequence is (1) comparisons and Boolean conditions, conditional branches,
-`if`/`else`, and `while`; then (2) user-defined functions, parameters, return
-values, and a call stack. These are planning boundaries, not yet a frozen
-language specification. G2 will receive its own versioned specification,
-compatibility tests against G1 behavior, and separate executable before its
-first learner lab is published.
+G2 remains the next language-generation milestone, but implementation is
+paused until the NASM course has prepared the learner to follow the existing
+interpreter.
+
+When resumed, extend W1 without changing its word-oriented 64-bit value model.
+The provisional sequence is (1) comparisons and Boolean conditions,
+conditional branches, if/else, and while; then (2) user-defined functions,
+parameters, return values, and a call stack. These are planning boundaries,
+not a frozen language specification. G2 will receive its own versioned
+specification, compatibility tests against G1 behavior, and separate
+executable before its first learner lab is published.
 
 ### G3 — Types and byte-addressed data
 
@@ -103,13 +120,3 @@ minimal input/output and process services without requiring a C runtime.
 Where practical, the lab will make direct system calls from NASM. Any use of
 libc or another compiled runtime would require explicit justification and is
 not part of the default plan.
-
-## Remaining design questions
-
-- Define exact diagnostic formatting and source-position reporting during G1
-  implementation.
-- Decide the transition point from the threaded interpreter to native code
-  generation in G4.
-- Expand regression coverage as each language feature is introduced, without
-  using high-level language tooling for the implementation.
-
