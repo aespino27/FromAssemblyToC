@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="$ROOT/build/nasm-course"
 EXPECTED="NASM source becomes an executable."
 
-"$ROOT/scripts/build-nasm-course.sh"
+bash "$ROOT/scripts/build-nasm-course.sh"
 
 set +e
 actual="$("$BUILD_DIR/01_source_anatomy")"
