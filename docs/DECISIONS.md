@@ -42,15 +42,14 @@ and tests. NASM and GNU ld are allowed foundational tools.
 language/compiler is available. The distinction between assembler, linker,
 loader, and language compiler will be taught explicitly.
 
-
 ## D-005 — W1 begins as a word-oriented threaded language
 
 **Date:** 2026-11-20
 
 **Decision:** The first lab language is W1 (Word Language), specified in
-`docs/G1_LANGUAGE_SPEC.md`. It uses unsigned 64-bit cells, a single
-`main()` block, `auto` declarations, assignment, arithmetic expressions,
-and a `print` built-in. Its NASM interpreter will parse source into a
+docs/G1_LANGUAGE_SPEC.md. It uses unsigned 64-bit cells, a single
+main() block, auto declarations, assignment, arithmetic expressions,
+and a print built-in. Its NASM interpreter will parse source into a
 direct-threaded instruction stream and execute it in a NASM virtual machine.
 
 **Reason:** This provides a complete but deliberately narrow language while
@@ -62,7 +61,6 @@ original source, syntax, or exact threaded-code representation.
 user-defined functions are deferred. The W1 specification is normative for
 the first interpreter implementation; any changes must be recorded.
 
-
 ## D-006 — Preserve G1; evolve control flow and functions in G2
 
 **Date:** 2026-11-28
@@ -70,7 +68,7 @@ the first interpreter implementation; any changes must be recorded.
 **Decision:** G1 W1 v0.1 is a completed, validated baseline and will remain
 independently buildable and testable. G2 will extend the word-oriented model
 rather than retroactively changing G1. The planned G2 sequence begins with
-comparisons, conditional branches, `if`/`else`, and `while`, followed by
+comparisons, conditional branches, if/else, and while, followed by
 user-defined functions, parameters, return values, and a call stack. Exact
 syntax and semantics remain subject to a dedicated G2 specification before
 implementation.
@@ -83,3 +81,23 @@ state. Separating these steps keeps each new mechanism observable and testable.
 G2 will have its own implementation, build/test scripts, CI coverage, and
 learner lessons. No G2 learner action is required until that vertical slice
 is complete and validated.
+
+## D-007 — Separate NASM foundation course before G2
+
+**Date:** 2026-11-28
+
+**Decision:** Create a supporting NASM and x86-64 course under
+courses/nasm-x86-64/, separate from generations/ and generation-specific
+lessons. The course will progress from NASM source fundamentals through
+registers, memory addressing, flags/branches, stack/procedures, Linux
+system calls, the System V AMD64 ABI, and guided reading of the G1 interpreter.
+
+**Reason:** G0 and G1 were successfully built and run, but running the
+programs did not establish that the learner could comfortably read the
+assembly implementation. A focused course closes that gap without assuming
+prior NASM fluency or diverting into unrelated architecture topics.
+
+**Consequences:** G1 remains frozen. G2 design/implementation is paused until
+the course has covered the concepts needed to follow the interpreter.
+The maintainer supplies all runnable examples, build/test scripts, and
+walkthroughs; the learner is not assigned implementation work.
